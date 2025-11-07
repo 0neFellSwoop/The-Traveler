@@ -26,15 +26,29 @@ public class Player : MonoBehaviour
     void FixedUpdate()
     {
         // left makes direction -, right makes it +, used for nice left/right player movement
-        int dir = 0;
+        float dir = 0f;
         int jump = 0;
         if (Keyboard.current.leftArrowKey.isPressed)
         {
-            dir = -1;
+            if (grounded)
+            {
+                dir = -1f;
+            }
+            else
+            {
+                dir = -0.25f;
+            }
         }
         else if (Keyboard.current.rightArrowKey.isPressed)
         {
-            dir = 1;
+            if (grounded)
+            {
+                dir = 1f;
+            }
+            else
+            {
+                dir = 0.25f;
+            }
         }
 
         if (Keyboard.current.upArrowKey.isPressed && grounded)
@@ -46,6 +60,6 @@ public class Player : MonoBehaviour
         {
             jump = 0;
         }
-        rb.AddForce(new Vector2(dir * speed, jump * jumpForce));
+        rb.AddForce(new Vector2(dir * speed, jump * jumpForce), ForceMode2D.Impulse);
     }
 }
