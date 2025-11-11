@@ -3,41 +3,41 @@ guid: 681535fe453d3b040a4860cbc6ca5775
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 3352216216968444956
-    second: Knight_running-Sheet_0
+      213: -1362581318887088001
+    second: Knight_Run_0
   - first:
-      213: -5184274131381436381
-    second: Knight_running-Sheet_1
+      213: -564317002522011216
+    second: Knight_Run_1
   - first:
-      213: -3461495501614061552
-    second: Knight_running-Sheet_2
+      213: -7454162370531086275
+    second: Knight_Run_2
   - first:
-      213: -1983427471813808036
-    second: Knight_running-Sheet_3
+      213: 3385046829735619198
+    second: Knight_Run_3
   - first:
-      213: 5220951730639298583
-    second: Knight_running-Sheet_4
+      213: -642467271576515678
+    second: Knight_Run_4
   - first:
-      213: 9130976316216948426
-    second: Knight_running-Sheet_5
+      213: -655917070429189775
+    second: Knight_Run_5
   - first:
-      213: 2675004378082703672
-    second: Knight_running-Sheet_6
+      213: -6702367346676186912
+    second: Knight_Run_6
   - first:
-      213: 2021484250218334053
-    second: Knight_running-Sheet_7
+      213: 6926870701177975510
+    second: Knight_Run_7
   - first:
-      213: -7464001261204660291
-    second: Knight_running-Sheet_8
+      213: 4875028388069318839
+    second: Knight_Run_8
   - first:
-      213: 6380691802358120855
-    second: Knight_running-Sheet_9
+      213: -1490169437475790919
+    second: Knight_Run_9
   - first:
-      213: 3228055736863515883
-    second: Knight_running-Sheet_10
+      213: 5239078408494771288
+    second: Knight_Run_10
   - first:
-      213: -218523634477979103
-    second: Knight_running-Sheet_11
+      213: -5855623160028425969
+    second: Knight_Run_11
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -70,7 +70,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -159,13 +159,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Knight_running-Sheet_0
+      name: Knight_Run_0
       rect:
         serializedVersion: 2
-        x: 90
-        y: 41
-        width: 114
-        height: 226
+        x: 12
+        y: 5
+        width: 18
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -174,20 +174,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c1c35b673e6758e20800000000000000
-      internalID: 3352216216968444956
+      spriteID: f70e62e7283271de0800000000000000
+      internalID: -1362581318887088001
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_1
+      name: Knight_Run_1
       rect:
         serializedVersion: 2
-        x: 426
-        y: 41
-        width: 114
-        height: 226
+        x: 60
+        y: 5
+        width: 18
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -196,20 +196,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 32043cc1522cd08b0800000000000000
-      internalID: -5184274131381436381
+      spriteID: 0b956f31da42b28f0800000000000000
+      internalID: -564317002522011216
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_2
+      name: Knight_Run_2
       rect:
         serializedVersion: 2
-        x: 762
-        y: 62
-        width: 121
-        height: 212
+        x: 108
+        y: 8
+        width: 19
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -218,20 +218,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 0186eaa5e2c46ffc0800000000000000
-      internalID: -3461495501614061552
+      spriteID: d30396e51de7d8890800000000000000
+      internalID: -7454162370531086275
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_3
+      name: Knight_Run_3
       rect:
         serializedVersion: 2
-        x: 1098
-        y: 41
-        width: 149
-        height: 226
+        x: 156
+        y: 5
+        width: 23
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -240,20 +240,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: c5079c819337974e0800000000000000
-      internalID: -1983427471813808036
+      spriteID: e7a247a282a1afe20800000000000000
+      internalID: 3385046829735619198
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_4
+      name: Knight_Run_4
       rect:
         serializedVersion: 2
-        x: 1434
-        y: 48
-        width: 114
-        height: 212
+        x: 204
+        y: 6
+        width: 18
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -262,20 +262,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 710673eefeb847840800000000000000
-      internalID: 5220951730639298583
+      spriteID: 2ab0ed1ab6f7517f0800000000000000
+      internalID: -642467271576515678
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_5
+      name: Knight_Run_5
       rect:
         serializedVersion: 2
-        x: 1770
-        y: 41
-        width: 100
-        height: 219
+        x: 252
+        y: 5
+        width: 16
+        height: 33
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -284,20 +284,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: ac6bd94e49eb7be70800000000000000
-      internalID: 9130976316216948426
+      spriteID: 17904fe46e6b5e6f0800000000000000
+      internalID: -655917070429189775
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_6
+      name: Knight_Run_6
       rect:
         serializedVersion: 2
-        x: 2106
-        y: 41
-        width: 114
-        height: 226
+        x: 300
+        y: 5
+        width: 18
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -306,20 +306,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 839fb302f468f1520800000000000000
-      internalID: 2675004378082703672
+      spriteID: 0e0403ba8686cf2a0800000000000000
+      internalID: -6702367346676186912
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_7
+      name: Knight_Run_7
       rect:
         serializedVersion: 2
-        x: 2442
-        y: 41
-        width: 121
-        height: 233
+        x: 348
+        y: 6
+        width: 19
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -328,20 +328,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 5678f4d1731cd0c10800000000000000
-      internalID: 2021484250218334053
+      spriteID: 6d236ccd330312060800000000000000
+      internalID: 6926870701177975510
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_8
+      name: Knight_Run_8
       rect:
         serializedVersion: 2
-        x: 2778
-        y: 62
-        width: 121
-        height: 212
+        x: 396
+        y: 8
+        width: 19
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -350,20 +350,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: dbf14de166a8a6890800000000000000
-      internalID: -7464001261204660291
+      spriteID: 7b021dc6d7497a340800000000000000
+      internalID: 4875028388069318839
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_9
+      name: Knight_Run_9
       rect:
         serializedVersion: 2
-        x: 3114
-        y: 41
-        width: 149
-        height: 226
+        x: 444
+        y: 5
+        width: 23
+        height: 34
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -372,20 +372,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7918dcc4365cc8850800000000000000
-      internalID: 6380691802358120855
+      spriteID: 9bf9c18bacad15be0800000000000000
+      internalID: -1490169437475790919
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_10
+      name: Knight_Run_10
       rect:
         serializedVersion: 2
-        x: 3450
-        y: 48
-        width: 114
-        height: 212
+        x: 492
+        y: 6
+        width: 18
+        height: 32
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -394,20 +394,20 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: be469e6f69b5ccc20800000000000000
-      internalID: 3228055736863515883
+      spriteID: 85cefb00e02f4b840800000000000000
+      internalID: 5239078408494771288
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Knight_running-Sheet_11
+      name: Knight_Run_11
       rect:
         serializedVersion: 2
-        x: 3786
-        y: 41
-        width: 100
-        height: 219
+        x: 540
+        y: 5
+        width: 16
+        height: 33
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -416,8 +416,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 12aa9e789e5a7fcf0800000000000000
-      internalID: -218523634477979103
+      spriteID: f0194f7a2c5acbea0800000000000000
+      internalID: -5855623160028425969
       vertices: []
       indices: 
       edges: []
@@ -436,18 +436,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      Knight_running-Sheet_0: 3352216216968444956
-      Knight_running-Sheet_1: -5184274131381436381
-      Knight_running-Sheet_10: 3228055736863515883
-      Knight_running-Sheet_11: -218523634477979103
-      Knight_running-Sheet_2: -3461495501614061552
-      Knight_running-Sheet_3: -1983427471813808036
-      Knight_running-Sheet_4: 5220951730639298583
-      Knight_running-Sheet_5: 9130976316216948426
-      Knight_running-Sheet_6: 2675004378082703672
-      Knight_running-Sheet_7: 2021484250218334053
-      Knight_running-Sheet_8: -7464001261204660291
-      Knight_running-Sheet_9: 6380691802358120855
+      Knight_Run_0: -1362581318887088001
+      Knight_Run_1: -564317002522011216
+      Knight_Run_10: 5239078408494771288
+      Knight_Run_11: -5855623160028425969
+      Knight_Run_2: -7454162370531086275
+      Knight_Run_3: 3385046829735619198
+      Knight_Run_4: -642467271576515678
+      Knight_Run_5: -655917070429189775
+      Knight_Run_6: -6702367346676186912
+      Knight_Run_7: 6926870701177975510
+      Knight_Run_8: 4875028388069318839
+      Knight_Run_9: -1490169437475790919
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
