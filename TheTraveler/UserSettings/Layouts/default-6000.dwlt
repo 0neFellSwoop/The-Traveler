@@ -338,7 +338,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 598.4
+    y: 543.2
     width: 1047.8
     height: 267.59998
   m_SerializedDataModeController:
@@ -382,7 +382,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 1eba0000
     m_LastClickedID: 47646
-    m_ExpandedIDs: 00000000deb00000e8b20000eab20000f6b2000074b3000076b3000078b300007ab3000000ca9a3b
+    m_ExpandedIDs: 00000000e6b00000e8b00000eab00000ecb00000eeb00000f0b00000f2b00000f4b00000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -411,7 +411,7 @@ MonoBehaviour:
     scrollPos: {x: 0, y: 0}
     m_SelectedIDs: 
     m_LastClickedID: 0
-    m_ExpandedIDs: 00000000deb00000
+    m_ExpandedIDs: 00000000e6b00000e8b00000eab00000ecb00000eeb00000f0b00000f2b00000f4b00000
     m_RenameOverlay:
       m_UserAcceptedRename: 0
       m_Name: 
@@ -490,8 +490,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Inspector\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 1048.8
-    y: 79.200005
+    x: 1049.8
+    y: 24
     width: 486.19995
     height: 786.8
   m_SerializedDataModeController:
@@ -540,7 +540,7 @@ MonoBehaviour:
   m_Pos:
     serializedVersion: 2
     x: 0
-    y: 79.200005
+    y: 24
     width: 240.6
     height: 493.2
   m_SerializedDataModeController:
@@ -557,8 +557,8 @@ MonoBehaviour:
   m_SceneHierarchy:
     m_TreeViewState:
       scrollPos: {x: 0, y: 0}
-      m_SelectedIDs: 9eb00000
-      m_LastClickedID: 45214
+      m_SelectedIDs: 
+      m_LastClickedID: 0
       m_ExpandedIDs: fafaffff
       m_RenameOverlay:
         m_UserAcceptedRename: 0
@@ -605,8 +605,8 @@ MonoBehaviour:
     m_TextWithWhitespace: "Scene\u200B"
   m_Pos:
     serializedVersion: 2
-    x: 241.6
-    y: 79.200005
+    x: 242.6
+    y: 24
     width: 805.2001
     height: 493.2
   m_SerializedDataModeController:
@@ -1221,7 +1221,7 @@ MonoBehaviour:
     m_FarClip: 10000
     m_DynamicClip: 1
     m_OcclusionCulling: 0
-  m_LastSceneViewRotation: {x: -0.12898137, y: 0.51608795, z: -0.0789549, w: -0.8430896}
+  m_LastSceneViewRotation: {x: -0.08717229, y: 0.89959055, z: -0.21045254, w: -0.3726226}
   m_LastSceneViewOrtho: 0
   m_Viewpoint:
     m_SceneView: {fileID: 16}
@@ -1331,7 +1331,7 @@ MonoBehaviour:
       height: 1201.0253
     m_MinimalGUI: 1
   m_defaultScale: 0.3931641
-  m_LastWindowPixelSize: {x: 1006.5001, y: 616.5}
+  m_LastWindowPixelSize: {x: 805.2001, y: 493.2}
   m_ClearInEditMode: 1
   m_NoCameraWarning: 1
   m_LowResolutionForAspectRatios: 01000000000100000100
