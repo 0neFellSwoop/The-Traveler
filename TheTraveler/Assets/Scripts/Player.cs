@@ -5,31 +5,59 @@ public class Player : MonoBehaviour
 {
     public Rigidbody2D rb;
     public SpriteRenderer sr;
-    public float speed = 1f;
-    public float jumpForce = 10f;
+    public float acceleration = 0.2f;
+    public float maxSpeed = 2f;
+    public float jumpForce = 3f;
     public Color pastColor = Color.white;
     public Color futureColor = Color.blue;
-    static int timeState = 0;
+    public static int timeState = 0;
     bool grounded;
     void OnCollisionEnter2D(Collision2D collision)
     {
         grounded = true;
     }
 
-    void FixedUpdate()
+    private void HandleFutureMovement()
     {
-        // left makes direction -, right makes it +, used for nice left/right player movement
         float dir = 0f;
-        int jump = 0;
-        if (Keyboard.current.leftArrowKey.isPressed)
+        if (Keyboard.current.leftArrowKey.isPressed && Keyboard.current.rightArrowKey.isPressed)
+        {
+            //do nothing
+        }
+        else if (Keyboard.current.leftArrowKey.isPressed)
+        { 
+            dir = -1f;
+        }
+        else if (Keyboard.current.rightArrowKey.isPressed)
+        {
+            dir = 1f;
+        }
+
+        if (Keyboard.current.upArrowKey.isPressed && grounded)
+        {
+            Vector2 force = new Vector2(0, jumpForce);
+            rb.AddForce(force,  ForceMode2D.Impulse);            
+            grounded = false;
+        }
+       
+        if (rb.linearVelocityX < maxSpeed && rb.linearVelocityX > -maxSpeed)
+        {
+            rb.AddForce(new Vector2(dir * acceleration, 0), ForceMode2D.Impulse);
+        }
+        
+    }
+    private void HandlePastMovement()
+    {
+        float dir = 0f;
+        if (Keyboard.current.leftArrowKey.isPressed && Keyboard.current.rightArrowKey.isPressed)
+        {
+            //do nothing
+        }
+        else if (Keyboard.current.leftArrowKey.isPressed)
         {
             if (grounded)
             {
                 dir = -1f;
-            }
-            else
-            {
-                dir = -0.25f;
             }
         }
         else if (Keyboard.current.rightArrowKey.isPressed)
@@ -38,34 +66,56 @@ public class Player : MonoBehaviour
             {
                 dir = 1f;
             }
-            else
-            {
-                dir = 0.25f;
-            }
         }
 
         if (Keyboard.current.upArrowKey.isPressed && grounded)
         {
-            jump = 1;
+            Vector2 force = new Vector2(0, jumpForce);
+            rb.AddForce(force,  ForceMode2D.Impulse);
             grounded = false;
         }
+
+        if (rb.linearVelocityX < maxSpeed && rb.linearVelocityX > -maxSpeed)
+        {
+            Vector2 force = new Vector2(dir * acceleration, 0);
+            rb.AddForce(force,  ForceMode2D.Impulse);
+        }
+    }
+    void FixedUpdate()
+    {
+        // left makes direction -, right makes it +, used for nice left/right player movement
+        //past movement
+        if (timeState == 0)
+        {
+            HandlePastMovement();
+        } 
+        //future movement
         else
         {
-            jump = 0;
+            HandleFutureMovement();        
         }
-        rb.AddForce(new Vector2(dir * speed, jump * jumpForce), ForceMode2D.Impulse);
+        
         // time-switching
         if (Keyboard.current.shiftKey.wasReleasedThisFrame)
         {
             if (timeState == 0)
             {
+                //future
                 sr.color = futureColor;
                 timeState = 1;
+                acceleration = 0.5f;
+                maxSpeed = 1f;
+                jumpForce = 4f;
             }
             else
             {
+                //past
                 sr.color = pastColor;
                 timeState = 0;
+                acceleration = 0.2f;
+                maxSpeed = 2f;
+                jumpForce = 3f;
+                
             }
         }
     }
