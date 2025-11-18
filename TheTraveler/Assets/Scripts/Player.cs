@@ -120,10 +120,13 @@ public class Player : MonoBehaviour
             }
         }
         // animation
-        Debug.Log(rb.linearVelocity);
         if (rb.linearVelocity == new Vector2(0,0))
         {
             anim.Play("Knight_Idle");
+        }
+        else if (rb.linearVelocityY != 0f)
+        {
+            anim.Play("Knight_Jump");
         }
         else
         {
