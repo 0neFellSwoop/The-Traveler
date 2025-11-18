@@ -5,6 +5,7 @@ public class Player : MonoBehaviour
 {
     public Rigidbody2D rb;
     public SpriteRenderer sr;
+    public Animator anim;
     public float acceleration = 0.2f;
     public float maxSpeed = 2f;
     public float jumpForce = 3f;
@@ -116,6 +117,24 @@ public class Player : MonoBehaviour
                 maxSpeed = 2f;
                 jumpForce = 3f;
                 
+            }
+        }
+        // animation
+        Debug.Log(rb.linearVelocity);
+        if (rb.linearVelocity == new Vector2(0,0))
+        {
+            anim.Play("Knight_Idle");
+        }
+        else
+        {
+            anim.Play("Knight_Run");
+            if (rb.linearVelocityX > 0f && sr.flipX)
+            {
+                sr.flipX = false;
+            }
+            else if (rb.linearVelocityX < 0f && !sr.flipX)
+            {
+                sr.flipX = true;
             }
         }
     }
