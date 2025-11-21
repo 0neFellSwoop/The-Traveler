@@ -15,7 +15,7 @@ public class Cam : MonoBehaviour
     // Update is called once per frame
     void LateUpdate()
     {
-        targetPos = new Vector3(target.position.x, 0, 0) + offset;
+        targetPos = new Vector3(target.position.x, target.position.y, 0) + offset;
         transform.position = targetPos;
     }
 }

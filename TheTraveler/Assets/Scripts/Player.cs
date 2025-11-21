@@ -6,84 +6,89 @@ public class Player : MonoBehaviour
     public Rigidbody2D rb;
     public SpriteRenderer sr;
     public Animator anim;
-    public float acceleration = 0.2f;
-    public float maxSpeed = 3f;
+    public float acceleration = 3f;
     public float jumpForce = 3f;
     public Color pastColor = Color.white;
     public Color futureColor = Color.blue;
     public static int timeState = 0;
     bool grounded;
+    private Vector3 spawnPoint;
+
+    void Start()
+    {
+        spawnPoint = transform.position;
+        rb = GetComponent<Rigidbody2D>();
+    }
+    
     void OnCollisionEnter2D(Collision2D collision)
     {
-        grounded = true;
+        if (!grounded && collision.gameObject.tag == "Ground")
+        {
+            grounded = true;
+        }
+    }
+
+    void OnCollisionExit2D(Collision2D collision)
+    {
+        if (collision.gameObject.tag == "Ground")
+        {
+            grounded = false;
+        }
     }
 
     private void HandleFutureMovement()
     {
-        float dir = 0f;
-        if (Keyboard.current.leftArrowKey.isPressed && Keyboard.current.rightArrowKey.isPressed)
-        {
-            //do nothing
-        }
-        else if (Keyboard.current.leftArrowKey.isPressed)
-        { 
-            dir = -1f;
-        }
-        else if (Keyboard.current.rightArrowKey.isPressed)
-        {
-            dir = 1f;
-        }
+        float moveInput = Input.GetAxis("Horizontal");
 
-        if (Keyboard.current.upArrowKey.isPressed && grounded)
+        if (Input.GetButtonDown("Jump") && grounded)
         {
-            Vector2 force = new Vector2(0, jumpForce);
-            rb.AddForce(force,  ForceMode2D.Impulse);            
-            grounded = false;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
        
-        if (rb.linearVelocityX < maxSpeed && rb.linearVelocityX > -maxSpeed)
-        {
-            rb.AddForce(new Vector2(dir * acceleration, 0), ForceMode2D.Impulse);
-        }
+        
+        rb.linearVelocity = new Vector2(moveInput * acceleration, rb.linearVelocity.y);
+        
         
     }
     private void HandlePastMovement()
     {
-        float dir = 0f;
-        if (Keyboard.current.leftArrowKey.isPressed && Keyboard.current.rightArrowKey.isPressed)
-        {
-            //do nothing
-        }
-        else if (Keyboard.current.leftArrowKey.isPressed)
-        {
-            if (grounded)
-            {
-                dir = -1f;
-            }
-        }
-        else if (Keyboard.current.rightArrowKey.isPressed)
-        {
-            if (grounded)
-            {
-                dir = 1f;
-            }
-        }
+        float moveInput = Input.GetAxis("Horizontal");
 
-        if (Keyboard.current.upArrowKey.isPressed && grounded)
+        if (Input.GetButtonDown("Jump") && grounded)
         {
-            Vector2 force = new Vector2(0, jumpForce);
-            rb.AddForce(force,  ForceMode2D.Impulse);
-            grounded = false;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
-
-        if (rb.linearVelocityX < maxSpeed && rb.linearVelocityX > -maxSpeed)
+       
+        if (grounded)
         {
-            Vector2 force = new Vector2(dir * acceleration, 0);
-            rb.AddForce(force,  ForceMode2D.Impulse);
+            rb.linearVelocity = new Vector2(moveInput * acceleration, rb.linearVelocity.y);
         }
     }
-    void FixedUpdate()
+    void Update()
     {
+        
+        // time-switching
+        if (Keyboard.current.shiftKey.wasReleasedThisFrame)
+        {
+            if (timeState == 0)
+            {
+                //future
+                sr.color = futureColor;
+                timeState = 1;
+                acceleration = 1.5f;
+                jumpForce = 4f;
+            }
+            else
+            {
+                //past
+                sr.color = pastColor;
+                timeState = 0;
+                acceleration = 3f;
+                jumpForce = 3f;
+                
+            }
+        }
+        
         // left makes direction -, right makes it +, used for nice left/right player movement
         //past movement
         if (timeState == 0)
@@ -96,29 +101,7 @@ public class Player : MonoBehaviour
             HandleFutureMovement();        
         }
         
-        // time-switching
-        if (Keyboard.current.shiftKey.wasReleasedThisFrame)
-        {
-            if (timeState == 0)
-            {
-                //future
-                sr.color = futureColor;
-                timeState = 1;
-                acceleration = 0.5f;
-                maxSpeed = 1f;
-                jumpForce = 4f;
-            }
-            else
-            {
-                //past
-                sr.color = pastColor;
-                timeState = 0;
-                acceleration = 0.2f;
-                maxSpeed = 3f;
-                jumpForce = 3f;
-                
-            }
-        }
+        
         // animation
         if (rb.linearVelocity == new Vector2(0,0))
         {
@@ -139,6 +122,11 @@ public class Player : MonoBehaviour
             {
                 sr.flipX = true;
             }
+        }
+
+        if (transform.position.y < -3)
+        {
+            transform.position = spawnPoint;
         }
     }
 }
