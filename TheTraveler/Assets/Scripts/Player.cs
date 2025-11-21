@@ -7,7 +7,7 @@ public class Player : MonoBehaviour
     public SpriteRenderer sr;
     public Animator anim;
     public float acceleration = 0.2f;
-    public float maxSpeed = 2f;
+    public float maxSpeed = 3f;
     public float jumpForce = 3f;
     public Color pastColor = Color.white;
     public Color futureColor = Color.blue;
@@ -114,7 +114,7 @@ public class Player : MonoBehaviour
                 sr.color = pastColor;
                 timeState = 0;
                 acceleration = 0.2f;
-                maxSpeed = 2f;
+                maxSpeed = 3f;
                 jumpForce = 3f;
                 
             }
