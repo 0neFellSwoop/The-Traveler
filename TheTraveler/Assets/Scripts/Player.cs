@@ -76,7 +76,7 @@ public class Player : MonoBehaviour
                 sr.color = futureColor;
                 timeState = 1;
                 acceleration = 1.5f;
-                jumpForce = 4f;
+                jumpForce = 4.1f;
             }
             else
             {
@@ -84,7 +84,7 @@ public class Player : MonoBehaviour
                 sr.color = pastColor;
                 timeState = 0;
                 acceleration = 3f;
-                jumpForce = 3f;
+                jumpForce = 3.3f;
                 
             }
         }
