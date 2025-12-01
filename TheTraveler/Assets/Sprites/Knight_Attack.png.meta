@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 6d0183ba2de71724b88380f3ec5977ee
+guid: 951ae3e5e74e5774796c6d1a37d4a1d5
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -159,12 +159,12 @@ TextureImporter:
       name: Knight_Attack_0
       rect:
         serializedVersion: 2
-        x: 17
-        y: 6
-        width: 22
-        height: 34
+        x: 16
+        y: 7
+        width: 32
+        height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -182,11 +182,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 65
-        y: 6
-        width: 21
-        height: 34
+        y: 7
+        width: 32
+        height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -203,12 +203,12 @@ TextureImporter:
       name: Knight_Attack_2
       rect:
         serializedVersion: 2
-        x: 113
-        y: 6
-        width: 18
-        height: 35
+        x: 114
+        y: 7
+        width: 32
+        height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -225,12 +225,12 @@ TextureImporter:
       name: Knight_Attack_3
       rect:
         serializedVersion: 2
-        x: 161
-        y: 6
-        width: 15
-        height: 35
+        x: 163
+        y: 7
+        width: 32
+        height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,12 +247,12 @@ TextureImporter:
       name: Knight_Attack_4
       rect:
         serializedVersion: 2
-        x: 209
-        y: 6
-        width: 15
-        height: 35
+        x: 212
+        y: 7
+        width: 32
+        height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -269,12 +269,12 @@ TextureImporter:
       name: Knight_Attack_5
       rect:
         serializedVersion: 2
-        x: 255
-        y: 6
-        width: 17
-        height: 37
+        x: 261
+        y: 7
+        width: 32
+        height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,12 +291,12 @@ TextureImporter:
       name: Knight_Attack_6
       rect:
         serializedVersion: 2
-        x: 303
-        y: 6
-        width: 18
-        height: 37
+        x: 310
+        y: 7
+        width: 32
+        height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,12 +313,12 @@ TextureImporter:
       name: Knight_Attack_7
       rect:
         serializedVersion: 2
-        x: 352
-        y: 6
-        width: 29
+        x: 359
+        y: 7
+        width: 32
         height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -335,12 +335,12 @@ TextureImporter:
       name: Knight_Attack_8
       rect:
         serializedVersion: 2
-        x: 400
-        y: 6
-        width: 33
-        height: 39
+        x: 408
+        y: 7
+        width: 32
+        height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,12 +357,12 @@ TextureImporter:
       name: Knight_Attack_9
       rect:
         serializedVersion: 2
-        x: 448
-        y: 6
-        width: 33
-        height: 33
+        x: 457
+        y: 7
+        width: 32
+        height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,12 +379,12 @@ TextureImporter:
       name: Knight_Attack_10
       rect:
         serializedVersion: 2
-        x: 496
-        y: 6
+        x: 506
+        y: 7
         width: 32
-        height: 33
+        height: 38
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,7 +401,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 768864553d1a34349a6efd1e40976d09
     internalID: 0
     vertices: []
     indices: 

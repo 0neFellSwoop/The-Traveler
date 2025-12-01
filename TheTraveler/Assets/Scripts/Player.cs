@@ -5,7 +5,7 @@ public class Player : MonoBehaviour
 {
     public Rigidbody2D rb;
     public SpriteRenderer sr;
-    public SpriteRenderer mapSr;
+    public Animator mapAnim;
     public Sprite[] maps;
     public Animator anim;
     public float acceleration = 3f;
@@ -86,7 +86,7 @@ public class Player : MonoBehaviour
             {
                 //future
                 sr.color = futureColor;
-                mapSr.sprite = maps[1];
+                mapAnim.Play("Map_F");
                 timeState = 1;
                 acceleration = 1.5f;
                 jumpForce = 4.1f;
@@ -95,7 +95,7 @@ public class Player : MonoBehaviour
             {
                 //past
                 sr.color = pastColor;
-                mapSr.sprite = maps[0];
+                mapAnim.Play("Map_P");
                 timeState = 0;
                 acceleration = 3f;
                 jumpForce = 3.3f;

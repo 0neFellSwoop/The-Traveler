@@ -20,6 +20,27 @@ TextureImporter:
   - first:
       213: 2502933503193258241
     second: MapF1_5
+  - first:
+      213: 2520058549962768661
+    second: MapF1_6
+  - first:
+      213: -2962768204844111520
+    second: MapF1_7
+  - first:
+      213: 2057842474796678012
+    second: MapF1_8
+  - first:
+      213: 9014560711060012441
+    second: MapF1_9
+  - first:
+      213: 2843565383833965605
+    second: MapF1_10
+  - first:
+      213: -4925285207806020777
+    second: MapF1_11
+  - first:
+      213: 7785400129080507718
+    second: MapF1_12
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -166,10 +187,10 @@ TextureImporter:
       name: MapF1_1
       rect:
         serializedVersion: 2
-        x: 767
-        y: 223
-        width: 498
-        height: 578
+        x: 3551
+        y: 837
+        width: 130
+        height: 12
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -188,10 +209,10 @@ TextureImporter:
       name: MapF1_2
       rect:
         serializedVersion: 2
-        x: 1871
+        x: 3775
         y: 223
-        width: 210
-        height: 578
+        width: 2018
+        height: 1282
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -210,10 +231,10 @@ TextureImporter:
       name: MapF1_3
       rect:
         serializedVersion: 2
-        x: 2479
+        x: 767
         y: 223
-        width: 210
-        height: 482
+        width: 498
+        height: 578
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -232,10 +253,10 @@ TextureImporter:
       name: MapF1_4
       rect:
         serializedVersion: 2
-        x: 3055
+        x: 1871
         y: 223
-        width: 402
-        height: 434
+        width: 210
+        height: 578
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -254,10 +275,10 @@ TextureImporter:
       name: MapF1_5
       rect:
         serializedVersion: 2
-        x: 3775
-        y: 223
-        width: 2018
-        height: 1282
+        x: 2223
+        y: 741
+        width: 114
+        height: 12
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -268,6 +289,160 @@ TextureImporter:
       bones: []
       spriteID: 109124292c43cb220800000000000000
       internalID: 2502933503193258241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MapF1_6
+      rect:
+        serializedVersion: 2
+        x: 3311
+        y: 741
+        width: 114
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51187bb36eb09f220800000000000000
+      internalID: 2520058549962768661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MapF1_7
+      rect:
+        serializedVersion: 2
+        x: 1695
+        y: 725
+        width: 130
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 069e17ed30222e6d0800000000000000
+      internalID: -2962768204844111520
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MapF1_8
+      rect:
+        serializedVersion: 2
+        x: 1375
+        y: 709
+        width: 226
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7b77f1f3dcee8c10800000000000000
+      internalID: 2057842474796678012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MapF1_9
+      rect:
+        serializedVersion: 2
+        x: 3551
+        y: 709
+        width: 130
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99dbcec94372a1d70800000000000000
+      internalID: 9014560711060012441
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MapF1_10
+      rect:
+        serializedVersion: 2
+        x: 2479
+        y: 223
+        width: 210
+        height: 482
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 524550796af567720800000000000000
+      internalID: 2843565383833965605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MapF1_11
+      rect:
+        serializedVersion: 2
+        x: 2831
+        y: 661
+        width: 114
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7537c33e23fd5abb0800000000000000
+      internalID: -4925285207806020777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MapF1_12
+      rect:
+        serializedVersion: 2
+        x: 3055
+        y: 223
+        width: 402
+        height: 434
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64dbf182b2c4b0c60800000000000000
+      internalID: 7785400129080507718
       vertices: []
       indices: 
       edges: []
@@ -288,10 +463,17 @@ TextureImporter:
     nameFileIdTable:
       MapF1_0: -7636571283566608321
       MapF1_1: -3257420082523845076
+      MapF1_10: 2843565383833965605
+      MapF1_11: -4925285207806020777
+      MapF1_12: 7785400129080507718
       MapF1_2: -6113022062108019085
       MapF1_3: 1310650285628496599
       MapF1_4: -2469343040909945499
       MapF1_5: 2502933503193258241
+      MapF1_6: 2520058549962768661
+      MapF1_7: -2962768204844111520
+      MapF1_8: 2057842474796678012
+      MapF1_9: 9014560711060012441
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
