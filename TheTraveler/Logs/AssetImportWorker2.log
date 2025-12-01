@@ -653,3 +653,23 @@ Memory consumption went from 154.2 MB to 150.2 MB.
 Total: 10.133400 ms (FindLiveObjects: 0.641600 ms CreateObjectMapping: 0.889100 ms MarkObjects: 5.703400 ms  DeleteObjects: 2.897000 ms)
 
 Prepare: number of updated asset objects reloaded= 0
+========================================================================
+Received Import Request.
+  Time since last request: 1071.465678 seconds.
+  path: Assets/Scenes/Game.unity
+  artifactKey: Guid(8c9cfa26abfee488c85f1582747f6a02) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Scenes/Game.unity using Guid(8c9cfa26abfee488c85f1582747f6a02) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'bf8de00ad8e0b92d478a58ec02b7f726') in 0.1973187 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 1
+
+========================================================================
+Received Import Request.
+  Time since last request: 0.000025 seconds.
+  path: Assets/Prefabs/Wall.prefab
+  artifactKey: Guid(850d77d7e050179418a632d9f734600d) Importer(2089858483,192608db42251d675da83286b1cce702)
+Start importing Assets/Prefabs/Wall.prefab using Guid(850d77d7e050179418a632d9f734600d) Importer(2089858483,192608db42251d675da83286b1cce702) (ScriptedImporter) -> (artifact id: 'f8ab3be8c66c57bfb170c9bc302fc829') in 0.0601101 seconds
+Number of updated asset objects reloaded before import = 0Number of asset objects unloaded after import = 8
+
+Editor requested this worker to shutdown with reason: Scaling down because of idle timeout
+AssetImportWorker is now disconnected from the server
+Process exiting
+Exiting without the bug reporter. Application will terminate with return code 0

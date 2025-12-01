@@ -5,6 +5,8 @@ public class Player : MonoBehaviour
 {
     public Rigidbody2D rb;
     public SpriteRenderer sr;
+    public SpriteRenderer mapSr;
+    public Sprite[] maps;
     public Animator anim;
     public float acceleration = 3f;
     public float jumpForce = 3f;
@@ -64,6 +66,16 @@ public class Player : MonoBehaviour
             rb.linearVelocity = new Vector2(moveInput * acceleration, rb.linearVelocity.y);
         }
     }
+
+    private void SwordAttack()
+    {
+        
+    }
+
+    private void Shoot()
+    {
+        
+    }
     void Update()
     {
         
@@ -74,6 +86,7 @@ public class Player : MonoBehaviour
             {
                 //future
                 sr.color = futureColor;
+                mapSr.sprite = maps[1];
                 timeState = 1;
                 acceleration = 1.5f;
                 jumpForce = 4.1f;
@@ -82,11 +95,20 @@ public class Player : MonoBehaviour
             {
                 //past
                 sr.color = pastColor;
+                mapSr.sprite = maps[0];
                 timeState = 0;
                 acceleration = 3f;
                 jumpForce = 3.3f;
                 
             }
+        }
+
+        if (Keyboard.current.zKey.wasPressedThisFrame)
+        {
+            if (timeState == 0)
+                SwordAttack();
+            else
+                Shoot();
         }
         
         // left makes direction -, right makes it +, used for nice left/right player movement
