@@ -79,8 +79,14 @@ public class Player : MonoBehaviour
     }
     void Update()
     {
+        if (gmScript.gameState == 0)
+            transform.position = spawnPoint;
+        if (transform.position.x > 48)
+            gmScript.gameState = 5;
         if (gmScript.gameState == 1)
         {
+            if (Keyboard.current.escapeKey.isPressed ||  Keyboard.current.pKey.isPressed)
+                gmScript.gameState = 2;
             // time-switching
             if (Keyboard.current.shiftKey.wasReleasedThisFrame)
             {
