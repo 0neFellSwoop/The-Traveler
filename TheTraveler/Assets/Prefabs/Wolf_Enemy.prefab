@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 4578544942155124833}
   - component: {fileID: 8909510496845967713}
   - component: {fileID: 8280730437120328721}
+  - component: {fileID: -2142328935507110766}
   m_Layer: 0
   m_Name: Wolf_Enemy
   m_TagString: Enemy
@@ -162,7 +163,7 @@ Rigidbody2D:
   m_Interpolate: 0
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 0
+  m_Constraints: 4
 --- !u!95 &8280730437120328721
 Animator:
   serializedVersion: 7
@@ -185,3 +186,19 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &-2142328935507110766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3548380843153196430}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 16ff15f2c4f3e65438024c9c9e32b6f4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _health: 2
+  _damage: 1
+  _speed: 2
+  rb: {fileID: 8909510496845967713}
