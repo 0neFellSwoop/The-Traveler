@@ -12,7 +12,7 @@ public class Player : MonoBehaviour
     public float jumpForce = 3f;
     public Color pastColor = Color.white;
     public Color futureColor = Color.blue;
-    public static int timeState = 0;
+    public int timeState = 0;
     bool grounded;
     private Vector3 spawnPoint;
 
