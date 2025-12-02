@@ -3,6 +3,8 @@ using UnityEngine.InputSystem;
 
 public class Player : MonoBehaviour
 {
+    public GameObject GM;
+    GameManager gmScript;
     public Rigidbody2D rb;
     public SpriteRenderer sr;
     public Animator mapAnim;
@@ -10,9 +12,7 @@ public class Player : MonoBehaviour
     public Animator anim;
     public float acceleration = 3f;
     public float jumpForce = 3f;
-    public Color pastColor = Color.white;
-    public Color futureColor = Color.blue;
-    public int timeState = 0;
+    public int timeState;
     bool grounded;
     private Vector3 spawnPoint;
 
@@ -20,6 +20,7 @@ public class Player : MonoBehaviour
     {
         spawnPoint = transform.position;
         rb = GetComponent<Rigidbody2D>();
+        gmScript = GM.GetComponent<GameManager>();
     }
     
     void OnCollisionEnter2D(Collision2D collision)
@@ -78,77 +79,86 @@ public class Player : MonoBehaviour
     }
     void Update()
     {
-        
-        // time-switching
-        if (Keyboard.current.shiftKey.wasReleasedThisFrame)
+        if (gmScript.gameState == 1)
         {
+            // time-switching
+            if (Keyboard.current.shiftKey.wasReleasedThisFrame)
+            {
+                if (timeState == 0)
+                {
+                    //future
+                    mapAnim.Play("Map_F");
+                    timeState = 1;
+                    acceleration = 1.5f;
+                    jumpForce = 4.1f;
+                }
+                else
+                {
+                    //past
+                    mapAnim.Play("Map_P");
+                    timeState = 0;
+                    acceleration = 3f;
+                    jumpForce = 3.3f;
+
+                }
+            }
+
+            if (Keyboard.current.zKey.wasPressedThisFrame)
+            {
+                if (timeState == 0)
+                    SwordAttack();
+                else
+                    Shoot();
+            }
+
+            // left makes direction -, right makes it +, used for nice left/right player movement
+            //past movement
             if (timeState == 0)
             {
-                //future
-                sr.color = futureColor;
-                mapAnim.Play("Map_F");
-                timeState = 1;
-                acceleration = 1.5f;
-                jumpForce = 4.1f;
+                HandlePastMovement();
+            }
+            //future movement
+            else
+            {
+                HandleFutureMovement();
+            }
+
+
+            // animation
+            if (rb.linearVelocity == new Vector2(0, 0))
+            {
+                if (timeState == 0)
+                    anim.Play("Knight_Idle");
+                else
+                    anim.Play("PlayerF_Idle");
+            }
+            else if (rb.linearVelocityY != 0f)
+            {
+                if (timeState == 0)
+                    anim.Play("Knight_Jump");
+                else
+                    anim.Play("PlayerF_Jump");
             }
             else
             {
-                //past
-                sr.color = pastColor;
-                mapAnim.Play("Map_P");
-                timeState = 0;
-                acceleration = 3f;
-                jumpForce = 3.3f;
-                
+                if (timeState == 0)
+                    anim.Play("Knight_Run");
+                else
+                    anim.Play("PlayerF_Run");
+                if (rb.linearVelocityX > 0f && sr.flipX)
+                {
+                    sr.flipX = false;
+                }
+                else if (rb.linearVelocityX < 0f && !sr.flipX)
+                {
+                    sr.flipX = true;
+                }
             }
-        }
 
-        if (Keyboard.current.zKey.wasPressedThisFrame)
-        {
-            if (timeState == 0)
-                SwordAttack();
-            else
-                Shoot();
-        }
-        
-        // left makes direction -, right makes it +, used for nice left/right player movement
-        //past movement
-        if (timeState == 0)
-        {
-            HandlePastMovement();
-        } 
-        //future movement
-        else
-        {
-            HandleFutureMovement();        
-        }
-        
-        
-        // animation
-        if (rb.linearVelocity == new Vector2(0,0))
-        {
-            anim.Play("Knight_Idle");
-        }
-        else if (rb.linearVelocityY != 0f)
-        {
-            anim.Play("Knight_Jump");
-        }
-        else
-        {
-            anim.Play("Knight_Run");
-            if (rb.linearVelocityX > 0f && sr.flipX)
+            if (transform.position.y < -3)
             {
-                sr.flipX = false;
+                transform.position = spawnPoint;
             }
-            else if (rb.linearVelocityX < 0f && !sr.flipX)
-            {
-                sr.flipX = true;
-            }
-        }
-
-        if (transform.position.y < -3)
-        {
-            transform.position = spawnPoint;
         }
     }
 }
