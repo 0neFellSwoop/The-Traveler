@@ -160,9 +160,9 @@ Rigidbody2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
-  m_Interpolate: 0
+  m_Interpolate: 1
   m_SleepingMode: 1
-  m_CollisionDetection: 0
+  m_CollisionDetection: 1
   m_Constraints: 4
 --- !u!95 &8280730437120328721
 Animator:
@@ -200,7 +200,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _health: 2
   _damage: 1
-  _speed: 2
+  _speed: 1
   rb: {fileID: 8909510496845967713}
   chaseDistance: 2
   attackDistance: 0.5
+  PointA: {fileID: 0}
+  PointB: {fileID: 0}

@@ -19,40 +19,52 @@ public class EnemyWolf : MonoBehaviour, IEnemy
     public float chaseDistance = 2f;
 
     public float attackDistance = 0.5f;
-    
+    public GameObject PointA;
+    public GameObject PointB;
+    private Animator anim;
+    private Transform currentPoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        GameObject target = GameObject.FindWithTag("Player");
-        if (target != null)
-        {
-            playerTransform = target.transform;
-        }
-        else
-        {
-            Debug.LogError("No player found");
-        }
+        rb = GetComponent<Rigidbody2D>();
+        anim = GetComponent<Animator>();
+        currentPoint = PointA.transform;
+        Flip();
     }
 
     // Update is called once per frame
     void Update()
     {
-        if (Mathf.Abs(playerTransform.transform.position.x - transform.position.x) < chaseDistance)
+        Vector2 point = currentPoint.position - transform.position;
+        if (currentPoint == PointB.transform)
         {
-            Move();
-            if (Mathf.Abs(playerTransform.position.x - transform.position.x) < attackDistance)
-            {
-                Attack();
-            }
+            rb.linearVelocity = new Vector2(Speed, 0);
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(-Speed, 0);
+        }
+
+        if (Vector2.Distance(transform.position, currentPoint.position) < 0.1f && currentPoint == PointB.transform)
+        {
+            Flip();
+            currentPoint = PointA.transform;
+        }
+        
+        if (Vector2.Distance(transform.position, currentPoint.position) < 0.1f && currentPoint == PointA.transform)
+        {
+            Flip();
+            currentPoint = PointB.transform;
         }
     }
 
-    void OnCollisionEnter2D(Collision2D collision)
+    private void Flip()
     {
-        if (collision.gameObject.CompareTag("Player"))
-        {
-        }
+        Vector3 localScale = transform.localScale;
+        localScale.x *= -1;
+        transform.localScale = localScale;
     }
+    
 
     public void TakeDamage(int amount)
     {
@@ -67,12 +79,7 @@ public class EnemyWolf : MonoBehaviour, IEnemy
     {
         Debug.Log("ATTACKING");
     }
-
-    public void Move()
-    {
-        Vector2 directionToPlayer = new Vector2(playerTransform.position.x - transform.position.x, transform.position.y).normalized;
-        rb.linearVelocity = directionToPlayer * _speed;
-    }
+    
 
     public void Die()
     {

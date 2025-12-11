@@ -11,7 +11,6 @@ namespace DefaultNamespace
         
         void TakeDamage(int amount);
         void Attack();
-        void Move();
         void Die();
     }
 }
