@@ -110,8 +110,8 @@ public class GameManager : MonoBehaviour
         {
             if (titleSelect == 0) //continue
                 gameState = 1;
-            else if  (titleSelect == 1) //new game
-                gameState = 3;
+            else if  (titleSelect == 1) //new game, will start cutscene (3) but for now same as continue
+                gameState = 1;
             else if   (titleSelect == 2) //options
                 gameState = 4;
             else if   (titleSelect == 3) //credits
