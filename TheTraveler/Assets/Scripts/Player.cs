@@ -25,15 +25,24 @@ public class Player : MonoBehaviour
     
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (!grounded && collision.gameObject.tag == "Ground")
+        bool touchingEnemy = collision.gameObject.CompareTag("Enemy");
+        bool touchingGround = collision.gameObject.CompareTag("Ground");
+        if (touchingGround || touchingEnemy)
         {
-            grounded = true;
+            Vector3 normal = collision.GetContact(0).normal;
+            if (normal == Vector3.up)
+            {
+              grounded = true;  
+            } else if ((normal == Vector3.left || normal == Vector3.right) && touchingEnemy)
+            {
+                grounded = true;
+            }
         }
     }
 
     void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.gameObject.tag == "Ground")
+        if (collision.gameObject.CompareTag("Ground"))
         {
             grounded = false;
         }
