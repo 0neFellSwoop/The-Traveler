@@ -23,9 +23,14 @@ public class EnemyWolf : MonoBehaviour, IEnemy
     public GameObject PointB;
     public Animator anim;
     private Transform currentPoint;
+    public GameObject player;
+    Player playerScript;
+    
+    
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
+        playerScript = player.GetComponent<Player>();
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         currentPoint = PointA.transform;
@@ -35,6 +40,14 @@ public class EnemyWolf : MonoBehaviour, IEnemy
     // Update is called once per frame
     void Update()
     {
+        if (playerScript.timeState == 0)
+        {
+            anim.SetBool("isPast", true);
+        }
+        else
+        {
+            anim.SetBool("isPast", false);
+        }
         Vector2 point = currentPoint.position - transform.position;
         if (currentPoint == PointB.transform)
         {
@@ -45,13 +58,13 @@ public class EnemyWolf : MonoBehaviour, IEnemy
             rb.linearVelocity = new Vector2(-Speed, 0);
         }
 
-        if (Vector2.Distance(transform.position, currentPoint.position) < 0.1f && currentPoint == PointB.transform)
+        if (Vector2.Distance(transform.position, currentPoint.position) < 0.2f && currentPoint == PointB.transform)
         {
             Flip();
             currentPoint = PointA.transform;
         }
         
-        if (Vector2.Distance(transform.position, currentPoint.position) < 0.1f && currentPoint == PointA.transform)
+        if (Vector2.Distance(transform.position, currentPoint.position) < 0.2f && currentPoint == PointA.transform)
         {
             Flip();
             currentPoint = PointB.transform;

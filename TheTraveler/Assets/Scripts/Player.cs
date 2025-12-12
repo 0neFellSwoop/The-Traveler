@@ -1,4 +1,3 @@
-using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -28,16 +27,28 @@ public class Player : MonoBehaviour
     
     void OnCollisionEnter2D(Collision2D collision)
     {
+        if (collision.gameObject.CompareTag("Finish"))
+        {
+            gmScript.gameState = 5;
+        }
         bool touchingEnemy = collision.gameObject.CompareTag("Enemy");
         bool touchingGround = collision.gameObject.CompareTag("Ground");
         if (touchingGround || touchingEnemy)
         {
             Vector3 normal = collision.GetContact(0).normal;
             if (normal == Vector3.up)
-            { 
+            {
                 anim.SetBool("isFalling", false);
-                grounded = true;  
-            } else if ((normal == Vector3.left || normal == Vector3.right) && touchingEnemy)
+                grounded = true;
+            }
+            else if ((normal == Vector3.left || normal == Vector3.right) && touchingGround)
+            {
+                grounded = false;
+                anim.SetBool("isFalling", true);
+                rb.linearVelocityX = acceleration;
+
+            }
+            else if ((normal == Vector3.left || normal == Vector3.right) && touchingEnemy)
             {
                 grounded = true;
                 anim.SetBool("isFalling", false);
@@ -48,7 +59,8 @@ public class Player : MonoBehaviour
 
     void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground"))
+        Vector3 normal = collision.GetContact(0).normal;
+        if (Vector3.up == normal && (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Enemy")))
         {
             grounded = false;
             anim.SetBool("isFalling", true);
@@ -62,6 +74,7 @@ public class Player : MonoBehaviour
 
         if (Input.GetButtonDown("Jump") && grounded)
         {
+            anim.SetBool("isFalling", true);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
        
@@ -76,6 +89,7 @@ public class Player : MonoBehaviour
 
         if (Input.GetButtonDown("Jump") && grounded)
         {
+            anim.SetBool("isFalling", true);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
        
@@ -90,19 +104,19 @@ public class Player : MonoBehaviour
     private void SwordAttack()
     {
         anim.SetBool("isAttacking", true);
+        
     }
     
     private void Shoot()
     {
-        anim.SetBool("isAttacking", true);        
+        anim.SetBool("isAttacking", true);     
+        
     }
     
     void Update()
     {
         if (gmScript.gameState == 0)
             transform.position = spawnPoint;
-        if (transform.position.x > 48)
-            gmScript.gameState = 5;
         if (gmScript.gameState == 1)
         {
             if (Keyboard.current.escapeKey.isPressed ||  Keyboard.current.pKey.isPressed)
