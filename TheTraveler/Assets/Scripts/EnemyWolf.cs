@@ -21,7 +21,7 @@ public class EnemyWolf : MonoBehaviour, IEnemy
     public float attackDistance = 0.5f;
     public GameObject PointA;
     public GameObject PointB;
-    private Animator anim;
+    public Animator anim;
     private Transform currentPoint;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
