@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.Video;
 
 public class GameManager : MonoBehaviour
 {
@@ -19,6 +20,7 @@ public class GameManager : MonoBehaviour
     Vector3 pausePos;
     public int pauseSelect;
     public Vector3 playerPauseOffset;
+    public VideoPlayer cutscene;
     public GameObject optionsScreen;
     public GameObject creditsScreen;
     public float titleContinue;
@@ -57,6 +59,10 @@ public class GameManager : MonoBehaviour
         {
             pauseScreen.SetActive(false);
             pausePointer.SetActive(false);
+        }
+        if (gameState == 3)
+        {
+            cutscene.Play();
         }
         if (gameState == 4)
         {
@@ -110,8 +116,8 @@ public class GameManager : MonoBehaviour
         {
             if (titleSelect == 0) //continue
                 gameState = 1;
-            else if  (titleSelect == 1) //new game, will start cutscene (3) but for now same as continue
-                gameState = 1;
+            else if  (titleSelect == 1) //new game
+                gameState = 3;
             else if   (titleSelect == 2) //options
                 gameState = 4;
             else if   (titleSelect == 3) //credits
@@ -175,6 +181,9 @@ public class GameManager : MonoBehaviour
         }
         pausePointerPos.transform.position = pausePos + playerPos.transform.position + playerPauseOffset;
     }
+    
+    
+    
     void Options()
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame)
