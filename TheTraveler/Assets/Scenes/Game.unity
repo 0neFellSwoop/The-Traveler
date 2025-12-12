@@ -2137,6 +2137,14 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1889751247}
+    - target: {fileID: -2142328935507110766, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
+      propertyPath: coolDown
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -2142328935507110766, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
+      propertyPath: attackDistance
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 99439057477826781, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 20.673
@@ -2522,6 +2530,14 @@ PrefabInstance:
       propertyPath: player
       value: 
       objectReference: {fileID: 1889751247}
+    - target: {fileID: -2142328935507110766, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
+      propertyPath: coolDown
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -2142328935507110766, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
+      propertyPath: attackDistance
+      value: 0.2
+      objectReference: {fileID: 0}
     - target: {fileID: 99439057477826781, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 27.275782
@@ -2600,8 +2616,16 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1889751247}
     - target: {fileID: -2142328935507110766, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
+      propertyPath: coolDown
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: -2142328935507110766, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
       propertyPath: m_Enabled
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -2142328935507110766, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
+      propertyPath: attackDistance
+      value: 0.2
       objectReference: {fileID: 0}
     - target: {fileID: 99439057477826781, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
       propertyPath: m_LocalPosition.x

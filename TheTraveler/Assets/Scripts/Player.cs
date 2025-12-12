@@ -15,7 +15,7 @@ public class Player : MonoBehaviour
     public int timeState;
     bool grounded;
     private Vector3 spawnPoint;
-
+    private BoxCollider2D boxCollider;
     void Start()
     {
         spawnPoint = transform.position;
@@ -59,8 +59,7 @@ public class Player : MonoBehaviour
 
     void OnCollisionExit2D(Collision2D collision)
     {
-        Vector3 normal = collision.GetContact(0).normal;
-        if (Vector3.up == normal && (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Enemy")))
+        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Enemy"))
         {
             grounded = false;
             anim.SetBool("isFalling", true);

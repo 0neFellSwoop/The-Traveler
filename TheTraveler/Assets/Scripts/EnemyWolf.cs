@@ -16,16 +16,16 @@ public class EnemyWolf : MonoBehaviour, IEnemy
     
     public Rigidbody2D rb;
 
-    public float chaseDistance = 2f;
-
-    public float attackDistance = 0.5f;
+    public float coolDown = 3f;
+    public float attackDistance = 0.3f;
     public GameObject PointA;
     public GameObject PointB;
     public Animator anim;
     private Transform currentPoint;
     public GameObject player;
     Player playerScript;
-    
+    private Transform playerPosition;
+
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -34,6 +34,7 @@ public class EnemyWolf : MonoBehaviour, IEnemy
         rb = GetComponent<Rigidbody2D>();
         anim = GetComponent<Animator>();
         currentPoint = PointA.transform;
+        playerPosition = playerScript.transform;
         Flip();
     }
 
@@ -48,6 +49,19 @@ public class EnemyWolf : MonoBehaviour, IEnemy
         {
             anim.SetBool("isPast", false);
         }
+        
+        
+        if (coolDown > 0)
+        {
+            coolDown -= Time.deltaTime;        
+        }
+        if (Vector2.Distance(playerPosition.position, currentPoint.position) < attackDistance && coolDown <= 0)
+        {
+            Attack();
+        }
+        
+        
+        
         Vector2 point = currentPoint.position - transform.position;
         if (currentPoint == PointB.transform)
         {
@@ -90,7 +104,8 @@ public class EnemyWolf : MonoBehaviour, IEnemy
 
     public void Attack()
     {
-        Debug.Log("ATTACKING");
+        anim.SetTrigger("Attack");
+        coolDown = 1.5f;
     }
     
 
