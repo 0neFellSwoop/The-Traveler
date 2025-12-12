@@ -1,6 +1,5 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-
 public class Player : MonoBehaviour
 {
     public GameObject GM;
@@ -16,8 +15,8 @@ public class Player : MonoBehaviour
     public float jumpForce = 3f;
     public int timeState;
     bool grounded;
-    private Vector3 spawnPoint;
-    private BoxCollider2D boxCollider;
+    Vector3 spawnPoint;
+    BoxCollider2D boxCollider;
     void Start()
     {
         spawnPoint = transform.position;
@@ -26,7 +25,6 @@ public class Player : MonoBehaviour
         anim = GetComponent<Animator>();
         anim.SetBool("isPast", true);
     }
-    
     void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Finish"))
@@ -58,7 +56,6 @@ public class Player : MonoBehaviour
             }
         }
     }
-
     void OnCollisionExit2D(Collision2D collision)
     {
         if (collision.gameObject.CompareTag("Ground"))
@@ -67,59 +64,43 @@ public class Player : MonoBehaviour
             anim.SetBool("isFalling", true);
             anim.SetBool("isAttacking", false);
         }
-
         if (collision.gameObject.CompareTag("Enemy"))
         {
             grounded = true;
             anim.SetBool("isFalling", false);
         }
     }
-
     private void HandleFutureMovement()
     {
         float moveInput = Input.GetAxis("Horizontal");
-
         if (Input.GetButtonDown("Jump") && grounded)
         {
             anim.SetBool("isFalling", true);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
-       
-        
         rb.linearVelocity = new Vector2(moveInput * acceleration, rb.linearVelocity.y);
-        
-        
     }
     private void HandlePastMovement()
     {
         float moveInput = Input.GetAxis("Horizontal");
-
         if (Input.GetButtonDown("Jump") && grounded)
         {
             anim.SetBool("isFalling", true);
             rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce);
         }
-       
         if (grounded)
-        {
             rb.linearVelocity = new Vector2(moveInput * acceleration, rb.linearVelocity.y);
-        }
     }
-
-   
-    
     private void SwordAttack()
     {
         // swordSound.Play();
         anim.SetBool("isAttacking", true);
     }
-    
     private void Shoot()
     {
         anim.SetBool("isAttacking", true);
         Instantiate(bulletPrefab, new Vector3(transform.position.x + 0.075f, transform.position.y + 0.19f, transform.position.z), transform.rotation);
     }
-    
     void Update()
     {
         if (gmScript.gameState == 0)
@@ -151,7 +132,6 @@ public class Player : MonoBehaviour
 
                 }
             }
-
             if (Keyboard.current.zKey.wasPressedThisFrame)
             {
                 if (timeState == 0)
@@ -159,44 +139,27 @@ public class Player : MonoBehaviour
                 else
                     Shoot();
             }
-
             // left makes direction -, right makes it +, used for nice left/right player movement
             //past movement
             if (timeState == 0)
-            {
                 HandlePastMovement();
-            }
             //future movement
             else
-            {
                 HandleFutureMovement();
-            }
-
-
             // animation
             if (rb.linearVelocity == new Vector2(0, 0))
-            {
                 anim.SetBool("isWalking", false);
-            }
             else if (rb.linearVelocityX != 0f)
             {
                 anim.SetBool("isWalking", true);
                 anim.SetBool("isAttacking", false);
-
                 if (rb.linearVelocityX > 0f && sr.flipX)
-                {
                     sr.flipX = false;
-                }
                 else if (rb.linearVelocityX < 0f && !sr.flipX)
-                {
                     sr.flipX = true;
-                }
             }
-
             if (transform.position.y < -3)
-            {
                 transform.position = spawnPoint;
-            }
         }
     }
 }

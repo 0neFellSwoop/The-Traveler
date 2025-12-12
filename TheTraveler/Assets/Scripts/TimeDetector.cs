@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public class TimeDetector : MonoBehaviour
 {
     public GameObject player;
@@ -12,17 +11,12 @@ public class TimeDetector : MonoBehaviour
     {
         playerScript = player.GetComponent<Player>();
     }
-
     // Update is called once per frame
     void Update()
     {
         if (playerScript.timeState == 0)
-        {
             sr.sprite = pastSprite;
-        }
         else
-        {
             sr.sprite = futureSprite;
-        }
     }
 }

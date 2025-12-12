@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public class PlatformSwitch : MonoBehaviour
 {
     public GameObject player;
@@ -12,17 +11,12 @@ public class PlatformSwitch : MonoBehaviour
         playerScript = player.GetComponent<Player>();
         position = transform.position;
     }
-
     // Update is called once per frame
     void Update()
     {
         if (playerScript.timeState == 0 && platformType == 0 || playerScript.timeState == 1 && platformType == 1)
-        {
             transform.position = position;
-        }
         else
-        {
             transform.position = new Vector3(position.x - 100,position.y,position.z);
-        }
     }
 }

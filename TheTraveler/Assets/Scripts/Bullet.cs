@@ -1,5 +1,4 @@
 using UnityEngine;
-
 public class Bullet : MonoBehaviour
 {
     public GameObject player;
@@ -7,7 +6,6 @@ public class Bullet : MonoBehaviour
     public float speed;
     public SpriteRenderer playerSr;
     int dir;
-
     void Start()
     {
         playerScript = player.GetComponent<Player>();
@@ -24,20 +22,13 @@ public class Bullet : MonoBehaviour
     {
         transform.position += new Vector3(speed * dir * Time.deltaTime, 0, 0);
         if (playerScript.timeState == 1)
-        {
             transform.position =  new Vector3(transform.position.x, transform.position.y, -3);
-        }
         else
-        {
             transform.position = new Vector3(transform.position.x, transform.position.y, 100);
-        }
     }
-
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.gameObject.tag == "Ground" || other.gameObject.tag == "Wall")
-        {
             Destroy(gameObject);
-        }
     }
 }

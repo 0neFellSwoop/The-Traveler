@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Video;
-
 public class GameManager : MonoBehaviour
 {
     public int gameState; // 0=title, 1=playing, 2=pause, 3=cutscene, 4=options, 5=credits
@@ -33,11 +32,10 @@ public class GameManager : MonoBehaviour
         titlePos = titlePointer.transform.position;
         pausePos = pausePointer.transform.position;
     }
-
     // Update is called once per frame
     void Update()
     {
-        if (gameState == 0)
+        if (gameState == 0) // 0=title
         {
             titleScreen.SetActive(true);
             titlePointer.SetActive(true);
@@ -49,7 +47,7 @@ public class GameManager : MonoBehaviour
             titlePointer.SetActive(false);
         }
 
-        if (gameState == 2)
+        if (gameState == 2) // 2=pause
         {
             pauseScreen.SetActive(true);
             pausePointer.SetActive(true);
@@ -60,19 +58,16 @@ public class GameManager : MonoBehaviour
             pauseScreen.SetActive(false);
             pausePointer.SetActive(false);
         }
-        if (gameState == 3)
-        {
+        if (gameState == 3) // 3=cutscene
             Cutscene();
-        }
-        if (gameState == 4)
+        if (gameState == 4) // 4=options
         {
             optionsScreen.SetActive(true);
             Options();
         }
         else
             optionsScreen.SetActive(false);
-
-        if (gameState == 5)
+        if (gameState == 5) // 5=credits
         {
             creditsScreen.SetActive(true);
             Credits();
@@ -80,8 +75,7 @@ public class GameManager : MonoBehaviour
         else
             creditsScreen.SetActive(false);
     }
-
-    void Title()
+    void Title() // moving Pointer in Title Screen
     {
         pauseMenu = false;
         if (Keyboard.current.downArrowKey.wasPressedThisFrame)
@@ -97,7 +91,6 @@ public class GameManager : MonoBehaviour
                 titleSelect = 0;
             }
         }
-
         if (Keyboard.current.upArrowKey.wasPressedThisFrame)
         {
             if (titleSelect != 0)
@@ -111,7 +104,6 @@ public class GameManager : MonoBehaviour
                 titleSelect = 4;
             }
         }
-
         if (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.zKey.wasPressedThisFrame || Keyboard.current.rightArrowKey.wasPressedThisFrame)
         {
             if (titleSelect == 0) //continue
@@ -127,7 +119,7 @@ public class GameManager : MonoBehaviour
         }
         titlePointerPos.transform.position = titlePos;
     }
-    void Pause()
+    void Pause() // moving Pointer in Pause Menu
     {
         pauseMenu = true;
         if (Keyboard.current.downArrowKey.wasPressedThisFrame)
@@ -148,7 +140,6 @@ public class GameManager : MonoBehaviour
                 pauseSelect = 0;
             }
         }
-
         if (Keyboard.current.upArrowKey.wasPressedThisFrame)
         {
             if (pauseSelect != 0)
@@ -167,7 +158,6 @@ public class GameManager : MonoBehaviour
                 pauseSelect = 3;
             }
         }
-
         if (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.zKey.wasPressedThisFrame || Keyboard.current.rightArrowKey.wasPressedThisFrame)
         {
             if (pauseSelect == 0) //resume
@@ -181,8 +171,7 @@ public class GameManager : MonoBehaviour
         }
         pausePointerPos.transform.position = pausePos + playerPos.transform.position + playerPauseOffset;
     }
-
-    void Cutscene()
+    void Cutscene() // Plays Cutscene
     {
         GameObject camera = GameObject.Find("Main Camera");
         var videoPlayer = camera.GetComponent<VideoPlayer>();
@@ -191,14 +180,13 @@ public class GameManager : MonoBehaviour
         videoPlayer.loopPointReached += EndReached;
         videoPlayer.Play();
     }
-    
+    // After Cutscene Ends...
     void EndReached(UnityEngine.Video.VideoPlayer vp)
     {
         vp.Stop();
         pauseMenu = true;
         gameState = 4;
     }
-    
     void Options()
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame)
@@ -209,7 +197,6 @@ public class GameManager : MonoBehaviour
                 gameState = 2;
         }
     }
-
     void Credits()
     {
         if (Keyboard.current.escapeKey.wasPressedThisFrame || Keyboard.current.upArrowKey.wasPressedThisFrame)
