@@ -95,7 +95,7 @@ public class EnemyWolf : MonoBehaviour, IEnemy
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.tag == "PlayerAttack")
-            Die();
+            TakeDamage(1);
     }
     public void TakeDamage(int amount)
     {
