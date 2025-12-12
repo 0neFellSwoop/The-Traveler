@@ -62,7 +62,7 @@ public class GameManager : MonoBehaviour
         }
         if (gameState == 3)
         {
-            cutscene.Play();
+            Cutscene();
         }
         if (gameState == 4)
         {
@@ -181,8 +181,23 @@ public class GameManager : MonoBehaviour
         }
         pausePointerPos.transform.position = pausePos + playerPos.transform.position + playerPauseOffset;
     }
+
+    void Cutscene()
+    {
+        GameObject camera = GameObject.Find("Main Camera");
+        var videoPlayer = camera.GetComponent<VideoPlayer>();
+        videoPlayer.playOnAwake = false;
+        videoPlayer.renderMode = UnityEngine.Video.VideoRenderMode.CameraNearPlane;
+        videoPlayer.loopPointReached += EndReached;
+        videoPlayer.Play();
+    }
     
-    
+    void EndReached(UnityEngine.Video.VideoPlayer vp)
+    {
+        vp.Stop();
+        pauseMenu = true;
+        gameState = 4;
+    }
     
     void Options()
     {
