@@ -202,8 +202,9 @@ MonoBehaviour:
   _damage: 1
   _speed: 1
   rb: {fileID: 8909510496845967713}
-  chaseDistance: 2
+  coolDown: 3
   attackDistance: 0.5
   PointA: {fileID: 0}
   PointB: {fileID: 0}
   anim: {fileID: 0}
+  player: {fileID: 0}

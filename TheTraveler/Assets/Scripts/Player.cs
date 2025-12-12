@@ -4,12 +4,14 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     public GameObject GM;
+    public GameObject bulletPrefab;
     GameManager gmScript;
     public Rigidbody2D rb;
     public SpriteRenderer sr;
     public Animator mapAnim;
     public Sprite[] maps;
     public Animator anim;
+    public AudioSource swordSound;
     public float acceleration = 3f;
     public float jumpForce = 3f;
     public int timeState;
@@ -59,11 +61,17 @@ public class Player : MonoBehaviour
 
     void OnCollisionExit2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Ground") || collision.gameObject.CompareTag("Enemy"))
+        if (collision.gameObject.CompareTag("Ground"))
         {
             grounded = false;
             anim.SetBool("isFalling", true);
             anim.SetBool("isAttacking", false);
+        }
+
+        if (collision.gameObject.CompareTag("Enemy"))
+        {
+            grounded = true;
+            anim.SetBool("isFalling", false);
         }
     }
 
@@ -102,14 +110,14 @@ public class Player : MonoBehaviour
     
     private void SwordAttack()
     {
+        // swordSound.Play();
         anim.SetBool("isAttacking", true);
-        
     }
     
     private void Shoot()
     {
-        anim.SetBool("isAttacking", true);     
-        
+        anim.SetBool("isAttacking", true);
+        Instantiate(bulletPrefab, new Vector3(transform.position.x + 0.075f, transform.position.y + 0.19f, transform.position.z), transform.rotation);
     }
     
     void Update()

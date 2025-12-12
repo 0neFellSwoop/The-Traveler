@@ -92,7 +92,13 @@ public class EnemyWolf : MonoBehaviour, IEnemy
         transform.localScale = localScale;
     }
     
-
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.gameObject.tag == "Player")
+            
+        if (other.tag == "PlayerAttack")
+            Die();
+    }
     public void TakeDamage(int amount)
     {
         Health -= amount;
@@ -101,13 +107,12 @@ public class EnemyWolf : MonoBehaviour, IEnemy
             Die();
         }
     }
-
+    
     public void Attack()
     {
         anim.SetTrigger("Attack");
         coolDown = 1.5f;
     }
-    
 
     public void Die()
     {
