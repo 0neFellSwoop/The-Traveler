@@ -55,7 +55,7 @@ public class EnemyWolf : MonoBehaviour, IEnemy
         {
             coolDown -= Time.deltaTime;        
         }
-        if (Vector2.Distance(playerPosition.position, currentPoint.position) < attackDistance && coolDown <= 0)
+        if (Vector2.Distance(playerPosition.position, transform.position) < attackDistance && coolDown <= 0)
         {
             Attack();
         }
