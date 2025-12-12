@@ -2420,11 +2420,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 99439057477826781, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.61
+      value: 14.649
       objectReference: {fileID: 0}
     - target: {fileID: 99439057477826781, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.11
+      value: 0.96
       objectReference: {fileID: 0}
     - target: {fileID: 99439057477826781, guid: 973a18f7c0f55bc46927bdc0c91048e5, type: 3}
       propertyPath: m_LocalPosition.z
@@ -4856,7 +4856,7 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0}
-    oldSize: {x: 0.24, y: 0.33}
+    oldSize: {x: 0.21, y: 0.32}
     newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0

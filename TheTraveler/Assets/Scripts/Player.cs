@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -21,6 +22,8 @@ public class Player : MonoBehaviour
         spawnPoint = transform.position;
         rb = GetComponent<Rigidbody2D>();
         gmScript = GM.GetComponent<GameManager>();
+        anim = GetComponent<Animator>();
+        anim.SetBool("isPast", true);
     }
     
     void OnCollisionEnter2D(Collision2D collision)
@@ -31,11 +34,14 @@ public class Player : MonoBehaviour
         {
             Vector3 normal = collision.GetContact(0).normal;
             if (normal == Vector3.up)
-            {
-              grounded = true;  
+            { 
+                anim.SetBool("isFalling", false);
+                grounded = true;  
             } else if ((normal == Vector3.left || normal == Vector3.right) && touchingEnemy)
             {
                 grounded = true;
+                anim.SetBool("isFalling", false);
+
             }
         }
     }
@@ -45,6 +51,8 @@ public class Player : MonoBehaviour
         if (collision.gameObject.CompareTag("Ground"))
         {
             grounded = false;
+            anim.SetBool("isFalling", true);
+            anim.SetBool("isAttacking", false);
         }
     }
 
@@ -77,15 +85,18 @@ public class Player : MonoBehaviour
         }
     }
 
+   
+    
     private void SwordAttack()
     {
-        
+        anim.SetBool("isAttacking", true);
     }
-
+    
     private void Shoot()
     {
-        
+        anim.SetBool("isAttacking", true);        
     }
+    
     void Update()
     {
         if (gmScript.gameState == 0)
@@ -106,6 +117,7 @@ public class Player : MonoBehaviour
                     timeState = 1;
                     acceleration = 1.5f;
                     jumpForce = 4.1f;
+                    anim.SetBool("isPast", false);
                 }
                 else
                 {
@@ -114,6 +126,7 @@ public class Player : MonoBehaviour
                     timeState = 0;
                     acceleration = 3f;
                     jumpForce = 3.3f;
+                    anim.SetBool("isPast", true);
 
                 }
             }
@@ -142,24 +155,13 @@ public class Player : MonoBehaviour
             // animation
             if (rb.linearVelocity == new Vector2(0, 0))
             {
-                if (timeState == 0)
-                    anim.Play("Knight_Idle");
-                else
-                    anim.Play("PlayerF_Idle");
+                anim.SetBool("isWalking", false);
             }
-            else if (rb.linearVelocityY != 0f)
+            else if (rb.linearVelocityX != 0f)
             {
-                if (timeState == 0)
-                    anim.Play("Knight_Jump");
-                else
-                    anim.Play("PlayerF_Jump");
-            }
-            else
-            {
-                if (timeState == 0)
-                    anim.Play("Knight_Run");
-                else
-                    anim.Play("PlayerF_Run");
+                anim.SetBool("isWalking", true);
+                anim.SetBool("isAttacking", false);
+
                 if (rb.linearVelocityX > 0f && sr.flipX)
                 {
                     sr.flipX = false;
